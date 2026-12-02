@@ -11,7 +11,7 @@ Status legend: `[ ]` todo · `[~]` claimed/in progress · `[x]` PR merged
 - [ ] [#8071](https://github.com/crewAIInc/crewAI/issues/8071) [docs] Demonstrate a custom input provider for Flow.ask()
 - [ ] [#8003](https://github.com/crewAIInc/crewAI/issues/8003) [docs] Runnable offline custom LLM quick-start example
 - [ ] [#8002](https://github.com/crewAIInc/crewAI/issues/8002) [docs] Fix custom LLM stop-word example to stop at the earliest match
-- [ ] [#8009](https://github.com/crewAIInc/crewAI/issues/8009) [FEATURE] Add Groq to native OpenAI-compatible provider routing ← you've used Groq
+- [~] [#8009](https://github.com/crewAIInc/crewAI/issues/8009) [FEATURE] Add Groq to native OpenAI-compatible provider routing ← you've used Groq — taken (8+ PRs); reviewed #8013 instead
 - [ ] [#8010](https://github.com/crewAIInc/crewAI/issues/8010) [FEATURE] Add Fireworks AI to OpenAI-compatible provider routing
 - [ ] [#8069](https://github.com/crewAIInc/crewAI/issues/8069) [BUG] Restore Flow.chat() configuration when trace finalization fails
 
