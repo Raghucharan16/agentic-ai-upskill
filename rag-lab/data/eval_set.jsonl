@@ -1,0 +1,12 @@
+{"question": "How much refund do I get if I cancel 10 hours before departure?", "source": "refunds.md", "answer": "50% refund."}
+{"question": "What happens if the company cancels my bus?", "source": "refunds.md", "answer": "100% refund plus a voucher worth 10% of the fare, valid 90 days."}
+{"question": "How long do refunds to my card take?", "source": "refunds.md", "answer": "5 to 7 business days."}
+{"question": "What is the free checked baggage limit?", "source": "luggage.md", "answer": "One checked bag up to 15 kg."}
+{"question": "Can I bring my cat?", "source": "luggage.md", "answer": "Only small pets in carriers, on pet-friendly routes."}
+{"question": "How far can the coach go before charging?", "source": "ev_fleet.md", "answer": "About 300 km."}
+{"question": "What is the maximum speed of the bus?", "source": "ev_fleet.md", "answer": "80 km/h, enforced by a speed limiter."}
+{"question": "How many points do I need for Gold?", "source": "loyalty.md", "answer": "3,000 points per year."}
+{"question": "When do my reward points expire?", "source": "loyalty.md", "answer": "12 months after they are earned."}
+{"question": "Does my 3 year old need a ticket?", "source": "boarding.md", "answer": "No, children under 5 travel free without a separate seat."}
+{"question": "How early should I arrive?", "source": "boarding.md", "answer": "15 minutes before departure."}
+{"question": "What ID do I need to board?", "source": "boarding.md", "answer": "A valid government photo ID matching the ticket name."}
