@@ -11,3 +11,17 @@
 - Found that its context-window override changes results for ~160 non-Groq models. Posted a review asking about scope.
 - Lesson: on Windows, compare test failures against a `main` baseline before blaming the PR.
 - Lesson: popular repos' good first issues get swarmed. Check open PRs before claiming one.
+
+## 2026-12-05
+Reviewed 3 PRs, each with a local repro and a test run compared against `main`:
+- modelcontextprotocol/python-sdk#3970: `Client.__aexit__` now clears the session in a `finally`. Checked it on exception, cancellation and ExceptionGroup exits. Learned anyio cancel scopes and why `try/finally` matters in async context managers.
+- run-llama/llama_index#24696: QueryFusionRetriever shared one `QueryBundle` across retrievers, so an embedding cached by one leaked into the next (shape mismatch). Learned how fusion retrieval works and why a shallow copy is enough.
+- huggingface/smolagents#3386: task images were re-sent on every step, so the count grew 1, 2, 3, 4. Flagged that it duplicates #3373. Learned how agent memory turns into model messages.
+- Lesson: count what the model actually receives with a fake model. That's a cheap, exact way to test agents.
+
+## 2026-12-07 (review outcomes)
+- crewAI#8013: the author agreed and limited the context-window lookup to Groq (989177e), with a test asserting cerebras and deepinfra keep the base behavior. The wider change moves to its own PR.
+- llama_index#24696: the author changed the title and description to cover the async paths, as I suggested.
+- MCP#3970: a second reviewer independently reached the same result, including the cancellation case.
+- smolagents#3386: no response yet.
+- Possible next contribution: the follow-up PR applying the provider-qualified context-window lookup to all OpenAI-compatible providers (~162 models). Check with the crewAI maintainers first.
