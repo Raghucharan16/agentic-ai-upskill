@@ -5,6 +5,8 @@ Each chapter is a folder with two things:
 - `NOTES.md` — the concept: what to read, what to understand, questions to answer in your own words.
 - one or more `.py` scripts — the implementation. They use `# %%` cell markers, so VS Code / PyCharm / Jupyter (via Jupytext) open them as **notebooks** you can run cell by cell, while git still diffs them as plain Python.
 
+- `chXX_*.pdf` — the same notes as a PDF, with short code snippets, for reading and revision. `NOTES.md` is the source; after editing it, run `python tools/build_pdfs.py` to rebuild the PDFs (all chapters go into `pdf/RAG_Study_Notes.pdf` as one handbook).
+
 Workflow per chapter: **read NOTES.md → run the script → do the exercises → write 3–5 lines in `LEARNING_LOG.md`.**
 
 ## Chapter map
