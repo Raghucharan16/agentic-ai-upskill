@@ -25,3 +25,8 @@ Reviewed 3 PRs, each with a local repro and a test run compared against `main`:
 - MCP#3970: a second reviewer independently reached the same result, including the cancellation case.
 - smolagents#3386: no response yet.
 - Possible next contribution: the follow-up PR applying the provider-qualified context-window lookup to all OpenAI-compatible providers (~162 models). Check with the crewAI maintainers first.
+
+## 2026-12-07 (my first PR)
+- Filed crewAIInc/crewAI#10295: OpenAI-compatible providers ignore their own catalog context window (157 of 289 models wrong).
+- Opened crewAIInc/crewAI#10298 to fix it. The independent cross-check review made me narrow the fix to exact `provider/model` entries, so self-hosted vLLM and Ollama models are unchanged.
+- Full explainer: notes/crewai-10298-context-window.md
