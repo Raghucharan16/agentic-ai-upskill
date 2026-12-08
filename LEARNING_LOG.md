@@ -37,3 +37,11 @@ Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked th
 - stanfordnlp/dspy#11043 (BootstrapFinetune): right idea, but it crashes when `teacher=None`, and its signature fallback merges different predictors. notes/dspy-11043-bootstrapfinetune.md
 - langchain-ai/langgraph#10031 (cache key ignores message ids): fixes the cache misses, but `RemoveMessage`s now collide. notes/langgraph-10031-cache-key.md
 - Lessons: identity vs equality; a cache key must hold everything that affects the output; check the claim against the source of truth.
+
+## 2026-12-08 (afternoon)
+- Tried MCP python-sdk #3990 and haystack #14113 as issues to fix. Both reporters already had fixes ready, so I backed off instead of sniping them.
+- Reviewed 3 more PRs in 3 new projects, each reproduced against `main` first:
+  - deepset-ai/haystack#14118 (CRLF line breaks lost by DocumentCleaner): correct; verified with a differential LF-vs-CRLF check.
+  - agno-agi/agno#12245 (Loop gets stale step output): correct. Root cause is that `dict.update()` keeps the old key order. Checked that the sibling groups don't need the same change.
+  - chroma-core/chroma#8062 (rendezvous hash fast path skipped validation): correct and now matches Rust. Suggested raising an error on negative replication.
+- Notes: notes/reviews-2026-12-08-haystack-agno-chroma.md
