@@ -52,6 +52,14 @@ Status legend: `[ ]` todo · `[~]` claimed/in progress · `[x]` PR merged
 - [ ] [#5077](https://github.com/langchain-ai/langgraph/issues/5077) Pandas serialization with msgpack
 - [ ] [#6412](https://github.com/langchain-ai/langgraph/issues/6412) ToolNode ainvoke freezes on sse_read_timeout
 
+## Unclaimed bugs found 2026-12-08 (no PR, no "I'll take it" comment)
+- [ ] [python-sdk#3990](https://github.com/modelcontextprotocol/python-sdk/issues/3990) 1.x: request timeout never sends `notifications/cancelled` (confirmed on `origin/v1.x` session.py:293; backport of 2.x #2838)
+- [ ] [haystack#14113](https://github.com/deepset-ai/haystack/issues/14113) Component fed by a loop exit runs before the loop finishes (P2, pipeline scheduler)
+- [ ] [haystack#14114](https://github.com/deepset-ai/haystack/issues/14114) LLMRanker/QueryExpander default to `gpt-4.1-mini` (P1, tiny, but maintainers pick the replacement)
+- [ ] [llama_index#24786](https://github.com/run-llama/llama_index/issues/24786) multi-modal program/evaluators hard-code `gpt-4.1`
+
+Skipped: most bugs from the last 2 weeks in langchain, smolagents, mem0, agno and langgraph already have a claim comment or a PR.
+
 ## No labelled beginner issues right now
 ragas, langfuse, vanna, pydantic-ai, smolagents, MCP servers, qdrant-client, docling, LightRAG, graphrag, dspy.
 Browse their recent issues manually or watch for new labels.
