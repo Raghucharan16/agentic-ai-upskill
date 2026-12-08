@@ -53,8 +53,8 @@ Status legend: `[ ]` todo · `[~]` claimed/in progress · `[x]` PR merged
 - [ ] [#6412](https://github.com/langchain-ai/langgraph/issues/6412) ToolNode ainvoke freezes on sse_read_timeout
 
 ## Unclaimed bugs found 2026-12-08 (no PR, no "I'll take it" comment)
-- [ ] [python-sdk#3990](https://github.com/modelcontextprotocol/python-sdk/issues/3990) 1.x: request timeout never sends `notifications/cancelled` (confirmed on `origin/v1.x` session.py:293; backport of 2.x #2838)
-- [ ] [haystack#14113](https://github.com/deepset-ai/haystack/issues/14113) Component fed by a loop exit runs before the loop finishes (P2, pipeline scheduler)
+- [x] ~~[python-sdk#3990](https://github.com/modelcontextprotocol/python-sdk/issues/3990) 1.x: request timeout never sends `notifications/cancelled` (confirmed on `origin/v1.x` session.py:293; backport of 2.x #2838)~~ reporter has a fix ready (reporter gets first call)
+- [x] ~~[haystack#14113](https://github.com/deepset-ai/haystack/issues/14113) Component fed by a loop exit runs before the loop finishes (P2, pipeline scheduler)~~ reporter has a fix ready and asked to be assigned
 - [ ] [haystack#14114](https://github.com/deepset-ai/haystack/issues/14114) LLMRanker/QueryExpander default to `gpt-4.1-mini` (P1, tiny, but maintainers pick the replacement)
 - [ ] [llama_index#24786](https://github.com/run-llama/llama_index/issues/24786) multi-modal program/evaluators hard-code `gpt-4.1`
 
