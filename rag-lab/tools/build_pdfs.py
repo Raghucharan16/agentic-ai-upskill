@@ -1,9 +1,9 @@
 """Turn every chapter's NOTES.md into a PDF for reading and revision.
 
     python tools/build_pdfs.py            # all chapters + combined handbook
-    python tools/build_pdfs.py ch05       # chapters whose folder starts with ch05
+    python tools/build_pdfs.py ch05 ch06  # only chapters whose folder starts with these
 
-Writes chXX_*/chXX_*.pdf next to each NOTES.md, and pdf/RAG_Study_Notes.pdf with every chapter.
+Writes chXX_*/chXX_*.pdf next to each NOTES.md, and pdf/RAG_Study_Notes.pdf with the chapters built.
 Needs only reportlab (pip install reportlab). Supports the Markdown used in the notes:
 headings, paragraphs, bullet and numbered lists, tables, fenced code, **bold**, *italic*, `code`, [links](url).
 """
@@ -195,7 +195,7 @@ def main(prefixes):
         build(notes.parent / f"{name}.pdf", flow, f"rag-lab · {name}")
         print("wrote", (notes.parent / f"{name}.pdf").relative_to(LAB))
         combined += md_to_flowables(notes.read_text(encoding="utf-8")) + [PageBreak()]
-    if not prefixes and combined:
+    if combined:  # handbook = every chapter built in this run
         (LAB / "pdf").mkdir(exist_ok=True)
         build(LAB / "pdf" / "RAG_Study_Notes.pdf", combined[:-1], "rag-lab · RAG study notes")
         print("wrote pdf/RAG_Study_Notes.pdf")
