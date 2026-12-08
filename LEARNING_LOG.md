@@ -30,3 +30,10 @@ Reviewed 3 PRs, each with a local repro and a test run compared against `main`:
 - Filed crewAIInc/crewAI#10295: OpenAI-compatible providers ignore their own catalog context window (157 of 289 models wrong).
 - Opened crewAIInc/crewAI#10298 to fix it. The independent cross-check review made me narrow the fix to exact `provider/model` entries, so self-hosted vLLM and Ollama models are unchanged.
 - Full explainer: notes/crewai-10298-context-window.md
+
+## 2026-12-08
+Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked the key claim myself, then posted:
+- mem0ai/mem0#8249 (Milvus boolean filters): the claimed bug doesn't exist, since Milvus's grammar accepts `True`. Asked for a reframe and a less fragile test. notes/mem0-8249-milvus-booleans.md
+- stanfordnlp/dspy#11043 (BootstrapFinetune): right idea, but it crashes when `teacher=None`, and its signature fallback merges different predictors. notes/dspy-11043-bootstrapfinetune.md
+- langchain-ai/langgraph#10031 (cache key ignores message ids): fixes the cache misses, but `RemoveMessage`s now collide. notes/langgraph-10031-cache-key.md
+- Lessons: identity vs equality; a cache key must hold everything that affects the output; check the claim against the source of truth.
