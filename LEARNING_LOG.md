@@ -45,3 +45,11 @@ Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked th
   - agno-agi/agno#12245 (Loop gets stale step output): correct. Root cause is that `dict.update()` keeps the old key order. Checked that the sibling groups don't need the same change.
   - chroma-core/chroma#8062 (rendezvous hash fast path skipped validation): correct and now matches Rust. Suggested raising an error on negative replication.
 - Notes: notes/reviews-2026-12-08-haystack-agno-chroma.md
+
+## 2026-12-09
+- Follow-ups: mem0 #8249 and chroma #8062 both took my suggestions. I re-ran their tests and replied LGTM. crewAI #10298 is merged.
+- Reviewed 3 new PRs, each reproduced against main first:
+  - langfuse/langfuse-python#2208 (OpenAI api_key leaks into traces): fixed for OpenAI and Azure, but Anthropic clients still leak. Suggested redacting by attribute name.
+  - qdrant/qdrant-client#1755 (an unknown `using` name returns empty instead of raising): correct. Noted the error message differs from query_points and suggested a congruence test.
+  - run-llama/llama_index#24792 (ReAct retry duplicates the user message): correct, and it also stops the duplicate copy from being text-only.
+- Notes: notes/reviews-2026-12-09-langfuse-qdrant-llamaindex.md
