@@ -72,8 +72,9 @@ def inline(text):
             continue
         s = html.escape(part, quote=False)
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<font color="#0b5cad">\1</font>', s)
-        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-        s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
+        s = re.sub(r"\*\*\*([^*]+?)\*\*\*", r"<b><i>\1</i></b>", s)
+        s = re.sub(r"\*\*([^*]*?(?:\*[^*]+\*[^*]*?)*)\*\*", r"<b>\1</b>", s)  # bold may contain *italic*
+        s = re.sub(r"(?<![\w*])\*(?!\s)([^*<>]+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
         out.append(s)
     return "".join(out)
 
