@@ -53,3 +53,9 @@ Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked th
   - qdrant/qdrant-client#1755 (an unknown `using` name returns empty instead of raising): correct. Noted the error message differs from query_points and suggested a congruence test.
   - run-llama/llama_index#24792 (ReAct retry duplicates the user message): correct, and it also stops the duplicate copy from being text-only.
 - Notes: notes/reviews-2026-12-09-langfuse-qdrant-llamaindex.md
+
+## 2026-12-12 (second feature PR)
+- Searched about 30 popular agentic and AI repos for issues to fix. Every recent bug was already claimed, so I switched to finding *gaps* myself, the way buffalo_l went into deepface.
+- Filed serengil/deepface#1801 and opened serengil/deepface#1802: an SCRFD face detector backend (det_10g from InsightFace buffalo_l), the partner to my Buffalo_L recognizer.
+- Proof: an exact match (0.0 difference) with insightface's own SCRFD code on 69 images and 82 faces; 11 new tests; 120 detection tests pass, the same as master; an independent review found no bugs.
+- Notes: notes/deepface-1802-scrfd-detector.md
