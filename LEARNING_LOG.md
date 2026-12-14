@@ -59,3 +59,11 @@ Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked th
 - Filed serengil/deepface#1801 and opened serengil/deepface#1802: an SCRFD face detector backend (det_10g from InsightFace buffalo_l), the partner to my Buffalo_L recognizer.
 - Proof: an exact match (0.0 difference) with insightface's own SCRFD code on 69 images and 82 faces; 11 new tests; 120 detection tests pass, the same as master; an independent review found no bugs.
 - Notes: notes/deepface-1802-scrfd-detector.md
+
+## 2026-12-14
+- deepface #1802: fixed the CI type check (mypy 1.14.1). All checks are green now.
+- Reviewed 3 PRs in Hugging Face libraries, each reproduced locally:
+  - sentence-transformers #4584 (int8/uint8 quantization drops the top bucket): correct. The real impact on main was 121/768 dims (float32) and 395/768 (float64). Suggested `>=` so mixed float64/float32 ranges also work.
+  - sentence-transformers #4586 (duplicate words shift embeddings after reload): correct; explained the OrderedDict first-position/last-value cause.
+  - huggingface_hub #5596 (concurrent Windows downloads): reproduced on Windows, 175/300 failures on main vs 0/300 with the PR, also 0 with mixed hashes; pointed out an untested path.
+- Notes: notes/reviews-2026-12-14-sentence-transformers-hfhub.md
