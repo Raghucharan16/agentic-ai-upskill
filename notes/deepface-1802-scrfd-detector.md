@@ -40,3 +40,12 @@ Each library has its own idea of which eye is "left". deepface uses the **person
 - **Good first features are often "the missing half of something".** The library already had half of a matched pair, so adding the other half has a clear purpose and an obvious design to copy.
 - **Port, then prove.** The strongest evidence for a ported model is an exact match with the original implementation.
 - **Before relaxing a test's tolerance, prove the difference isn't a bug.**
+
+## Follow-up: the CI type check failed (2026-12-14)
+- **What happened:** CI's `type-check` job runs `mypy deepface/` on Python 3.10 with **mypy 1.14.1** and numpy 2.2.6. It found 3 errors. Locally I had mypy 2.4.1, which judges the same code differently, so I never saw them.
+- **The errors:** all three were one pattern, reusing a variable name for a value of a different type:
+  - `centers` held a 2-D array, then got reassigned to an array whose shape mypy couldn't pin down;
+  - `keep` was a numpy array inside the loop, then became a Python `list` from `nms()`;
+  - `order` changed shape type in the NMS loop.
+- **The fix:** give each value its own name (`grid`/`centers`, `kept`), or declare the type up front (`order: NDArray[Any]`). Behaviour didn't change: the comparison with insightface still shows a 0.0 difference, and all 11 tests pass.
+- **Lesson:** "lint passes locally" means nothing unless you use **the CI's exact versions**. Read the workflow file (`.github/workflows/*.yml`), copy its pinned versions into a throwaway virtual environment (`uv venv --python 3.10`), and run the same command before pushing.
