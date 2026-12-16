@@ -67,3 +67,10 @@ Reviewed 3 PRs in 3 new projects. Each one: reproduced locally, cross-checked th
   - sentence-transformers #4586 (duplicate words shift embeddings after reload): correct; explained the OrderedDict first-position/last-value cause.
   - huggingface_hub #5596 (concurrent Windows downloads): reproduced on Windows, 175/300 failures on main vs 0/300 with the PR, also 0 with mixed hashes; pointed out an untested path.
 - Notes: notes/reviews-2026-12-14-sentence-transformers-hfhub.md
+
+## 2026-12-16
+- **deepface #1802 (SCRFD) merged.** That's my second merged feature in deepface.
+- Follow-ups: sentence-transformers #4586 was merged via the maintainer's #4590; #4584 adopted my `>=` suggestion (re-verified, LGTM). huggingface_hub #5596 was closed by the maintainer as out of scope.
+- Reviewed transformers #52118 (`$ref` in tool schemas), peft #4331 (NaN on an empty rank-dropout mask: 196/400 on main) and accelerate #4651 (shard length: 182/3120 configs wrong on main). Each was reproduced locally.
+- Profile README: SCRFD moved to Merged, and ML-library reviews added.
+- Notes: notes/reviews-2026-12-16-transformers-peft-accelerate.md
